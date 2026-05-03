@@ -1,0 +1,33 @@
+{
+  "name": "@chatbot-kata/web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "react-router-serve ./build/server/index.js"
+  },
+  "dependencies": {
+    "@chatbot-kata/css": "workspace:*",
+    "@chatbot-kata/hono-rpc": "workspace:*",
+    "@react-router/node": "^7.14.2",
+    "hono": "^4.12.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router": "^7.6.1",
+    "isbot": "^5"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.6.1",
+    "@react-router/serve": "^7.6.1",
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-tsconfig-paths": "^5.1.4"
+  }
+}

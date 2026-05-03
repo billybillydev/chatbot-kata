@@ -1,0 +1,13 @@
+{
+  "name": "chatbot-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chatbot-db",
+      "database_id": "local-chatbot-db",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

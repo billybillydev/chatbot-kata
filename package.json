@@ -18,6 +18,12 @@
     }
   },
   "scripts": {
+    "dev": "bun --parallel dev:*",
+    "dev:api": "bun run --filter '@chatbot-kata/api' dev",
+    "dev:web": "bun run --filter '@chatbot-kata/web' dev",
+    "test": "bun run --filter '@chatbot-kata/business' test",
+    "db:migrate:local": "bun run --filter '@chatbot-kata/api' db:migrate:local",
+    "db:seed:local": "bun run --filter '@chatbot-kata/api' db:seed:local",
     "clean": "find . -name 'node_modules' -type d -prune -exec rm -rf {} +"
   }
 }

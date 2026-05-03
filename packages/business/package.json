@@ -1,13 +1,25 @@
 {
-  "name": "business",
+  "name": "@chatbot-kata/business",
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "scripts": {
+    "build": "tsup",
+    "test": "bun test"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "tsup": "^8.5.1"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "exports": {
+    "./domain/entities": "./src/domain/entities/index.ts",
+    "./domain/dtos": "./src/domain/dtos/index.ts",
+    "./domain/dtos/*": "./src/domain/dtos/*/index.ts",
+    "./infrastructure/ports": "./src/infrastructure/ports/index.ts",
+    "./infrastructure/adapters/in-memory": "./src/infrastructure/adapters/in-memory/index.ts",
+    "./application/usecases/*": "./src/application/usecases/*/index.ts"
   }
 }

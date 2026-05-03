@@ -1,0 +1,9 @@
+@import "@chatbot-kata/css/themes.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --radius: 0.5rem;
+}
