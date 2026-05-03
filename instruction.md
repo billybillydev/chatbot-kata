@@ -21,14 +21,15 @@ Créer un chatbot simple qui répond à des questions basiques en utilisant une 
 - Architecture hexagonale
 - Backend: Data Service as Cloudflare Worker
   - Hono
-  - Zod for validation
-  - Drizzle ORM for database access
-  - D1 as database
-  - KV for caching
-  - Durable Objects for state
-  - Queues for message processing
+  - Zod pour la validation
+  - Drizzle ORM pour l'accès à la base de données
+  - D1 comme base de données
+  - KV pour le cache
+  - Durable Objects pour la gestion d'état
+  - Queues pour le traitement de messages
 - Frontend: React Router
-- @mosidev/dat for date manipulation
+- @mosidev/dat pour la manipulation de dates
+- CSS package dans packages/css utilisant tailwindcss v3.4.17 pour le design system
 
 Utiliser bun catalog pour la cohesion des dépendances partagées (Zod, @mosidev/dat)
 
