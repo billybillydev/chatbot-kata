@@ -1,0 +1,23 @@
+{
+  "name": "chatbot-kata",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "zod": "^4.3.6"
+    }
+  },
+  "scripts": {
+    "clean": "find . -name 'node_modules' -type d -prune -exec rm -rf {} +"
+  }
+}
