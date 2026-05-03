@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "module": "ESNext",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "types": ["bun-types", "jest"],
+    "baseUrl": ".",
+    "paths": {
+      "$/*": ["src/*"]
+    }
+  },
+  "include": ["src", "tests"],
+  "exclude": ["./dist"]
+}
