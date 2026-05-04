@@ -2,15 +2,22 @@
   "name": "chatbot-kata",
   "main": "src/index.ts",
   "compatibility_date": "2025-04-01",
+  "observability": {
+    "enabled": true,
+  },
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+  },
   "dev": {
-    "port": 4000
+    "port": 4000,
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "chatbot-db",
       "database_id": "local-chatbot-db",
-      "migrations_dir": "drizzle"
-    }
-  ]
+      "migrations_dir": "drizzle",
+    },
+  ],
 }
