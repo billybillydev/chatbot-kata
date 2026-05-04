@@ -1,16 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { MessageDTO } from "@chatbot-kata/business/domain/dtos";
 import { ChatBubble } from "~/components/chat-bubble";
 import { ChatInput } from "~/components/chat-input";
+import { MessageRepository } from "~/infrastructure/repositories";
 
-type Message = {
-  id: number;
-  content: string;
-  sender: "user" | "bot";
-  createdAt: string;
-};
+const messageRepository = new MessageRepository();
 
 export default function Home() {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<MessageDTO[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -26,13 +23,10 @@ export default function Home() {
   useEffect(() => {
     async function loadMessages() {
       try {
-        const res = await fetch("/api/messages");
-        if (res.ok) {
-          const data = await res.json();
-          setMessages(data as Message[]);
-        }
+        const data = await messageRepository.getAll();
+        setMessages(data.map((message) => message.transformToDTO()));
       } catch {
-        // silently fail on initial load
+        setError("Failed to load messages.");
       }
     }
     loadMessages();
@@ -43,21 +37,12 @@ export default function Home() {
     setError(null);
 
     try {
-      const res = await fetch("/api/messages", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content }),
-      });
-
-      if (!res.ok) {
-        throw new Error("Failed to send message");
-      }
-
-      const data = (await res.json()) as {
-        userMessage: Message;
-        botMessage: Message;
-      };
-      setMessages((prev) => [...prev, data.userMessage, data.botMessage]);
+      const result = await messageRepository.process(content);
+      setMessages((prev) => [
+        ...prev,
+        result.userMessage.transformToDTO(),
+        result.botMessage.transformToDTO(),
+      ]);
     } catch {
       setError("Failed to send message. Please try again.");
     } finally {
