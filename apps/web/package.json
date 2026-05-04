@@ -8,6 +8,7 @@
     "start": "react-router-serve ./build/server/index.js"
   },
   "dependencies": {
+    "@chatbot-kata/business": "workspace:*",
     "@chatbot-kata/css": "workspace:*",
     "@chatbot-kata/hono-rpc": "workspace:*",
     "@react-router/node": "^7.14.2",

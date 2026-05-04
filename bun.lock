@@ -29,6 +29,7 @@
     "apps/web": {
       "name": "@chatbot-kata/web",
       "dependencies": {
+        "@chatbot-kata/business": "workspace:*",
         "@chatbot-kata/css": "workspace:*",
         "@chatbot-kata/hono-rpc": "workspace:*",
         "@react-router/node": "^7.14.2",
