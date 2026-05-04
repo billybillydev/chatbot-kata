@@ -1,7 +1,10 @@
 {
-  "name": "chatbot-api",
+  "name": "chatbot-kata",
   "main": "src/index.ts",
   "compatibility_date": "2025-04-01",
+  "dev": {
+    "port": 4000
+  },
   "d1_databases": [
     {
       "binding": "DB",

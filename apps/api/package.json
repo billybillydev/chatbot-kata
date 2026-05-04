@@ -20,6 +20,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250424.0",
     "drizzle-kit": "^0.31.1",
+    "dotenv": "^17.2.3",
     "wrangler": "^4.14.4"
   },
   "exports": {

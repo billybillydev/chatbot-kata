@@ -12,11 +12,14 @@
     "@chatbot-kata/css": "workspace:*",
     "@chatbot-kata/hono-rpc": "workspace:*",
     "@react-router/node": "^7.14.2",
+    "@t3-oss/env-core": "^0.13.11",
+    "dotenv": "^17.4.2",
     "hono": "^4.12.12",
+    "isbot": "^5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router": "^7.6.1",
-    "isbot": "^5"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@react-router/dev": "^7.6.1",
