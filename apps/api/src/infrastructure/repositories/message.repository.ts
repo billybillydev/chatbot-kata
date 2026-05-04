@@ -1,4 +1,4 @@
-import type { CreateMessageDTO } from "@chatbot-kata/business/domain/dtos/message";
+import type { CreateMessageDTO } from "@chatbot-kata/business/domain/dtos";
 import { MessageEntity } from "@chatbot-kata/business/domain/entities";
 import type { MessageRepositoryInterface } from "@chatbot-kata/business/infrastructure/ports";
 import { messageSchema } from "$/db/schemas";

@@ -1,1 +1,2 @@
-export type { ApiRoutes } from "$/index";
+// Exported for Hono RPC client package
+export type { ApiRoutes } from "$/controllers";

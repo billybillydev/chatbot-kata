@@ -1,4 +1,4 @@
-import type { CreateKeywordResponseDTO } from "@chatbot-kata/business/domain/dtos/keyword-response";
+import type { CreateKeywordResponseDTO } from "@chatbot-kata/business/domain/dtos";
 import { KeywordResponseEntity } from "@chatbot-kata/business/domain/entities";
 import type { KeywordResponseRepositoryInterface } from "@chatbot-kata/business/infrastructure/ports";
 import { keywordResponseSchema } from "$/db/schemas";

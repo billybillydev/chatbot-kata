@@ -2,7 +2,12 @@ import { Hono } from "hono";
 import type { AppContext } from "$/config";
 import { messageApiController } from "$/controllers/message/message.controller";
 import { keywordResponseApiController } from "$/controllers/keyword-response/keyword-response.controller";
+import { cors } from "hono/cors";
 
-export const apiController = new Hono<AppContext>()
+export const app = new Hono<AppContext>()
+  .basePath("/api")
+  .use("*", cors())
   .route("/messages", messageApiController)
   .route("/keyword-responses", keywordResponseApiController);
+
+export type ApiRoutes = typeof app;
