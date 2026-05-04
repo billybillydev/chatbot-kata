@@ -12,6 +12,10 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "$/*": ["../../apps/api/src/*"]
+    },
 
     // Best practices
     "strict": true,
