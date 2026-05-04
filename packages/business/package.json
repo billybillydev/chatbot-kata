@@ -8,18 +8,42 @@
     "test": "bun test"
   },
   "devDependencies": {
+    "tsup": "^8.5.1",
+    "@jest/globals": "^29.7.0",
     "@types/bun": "latest",
-    "tsup": "^8.5.1"
+    "bun-types": "^1.1.21",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.3",
+    "ts-node": "^10.9.2"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
   "exports": {
-    "./domain/entities": "./src/domain/entities/index.ts",
-    "./domain/dtos": "./src/domain/dtos/index.ts",
-    "./domain/dtos/*": "./src/domain/dtos/*/index.ts",
-    "./infrastructure/ports": "./src/infrastructure/ports/index.ts",
-    "./infrastructure/adapters/in-memory": "./src/infrastructure/adapters/in-memory/index.ts",
-    "./application/usecases/*": "./src/application/usecases/*/index.ts"
+    "./domain/entities": {
+      "types": "./dist/domain/entities/index.d.ts",
+      "import": "./dist/domain/entities/index.js",
+      "require": "./dist/domain/entities/index.cjs"
+    },
+    "./domain/dtos": {
+      "types": "./dist/domain/dtos/index.d.ts",
+      "import": "./dist/domain/dtos/index.js",
+      "require": "./dist/domain/dtos/index.cjs"
+    },
+    "./infrastructure/ports": {
+      "types": "./dist/infrastructure/ports/index.d.ts",
+      "import": "./dist/infrastructure/ports/index.js",
+      "require": "./dist/infrastructure/ports/index.cjs"
+    },
+    "./infrastructure/adapters/in-memory": {
+      "types": "./dist/infrastructure/adapters/in-memory/index.d.ts",
+      "import": "./dist/infrastructure/adapters/in-memory/index.js",
+      "require": "./dist/infrastructure/adapters/in-memory/index.cjs"
+    },
+    "./application/usecases/*": {
+      "types": "./dist/application/usecases/*/index.d.ts",
+      "import": "./dist/application/usecases/*/index.js",
+      "require": "./dist/application/usecases/*/index.cjs"
+    }
   }
 }

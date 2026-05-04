@@ -1,6 +1,6 @@
 import { ProcessMessageUseCase } from "$/application/usecases/message";
 import { InMemoryKeywordResponseRepository, InMemoryMessageRepository } from "$/infrastructure/adapters/in-memory";
-import { beforeEach, describe, expect, it } from "bun:test";
+import { beforeEach, describe, expect, it } from "@jest/globals";
 
 let messageRepository: InMemoryMessageRepository;
 let keywordResponseRepository: InMemoryKeywordResponseRepository;

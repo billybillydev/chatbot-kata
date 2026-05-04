@@ -1,6 +1,6 @@
 import { GetKeywordResponsesUseCase } from "$/application/usecases/keyword-response";
 import { InMemoryKeywordResponseRepository } from "$/infrastructure/adapters/in-memory";
-import { beforeEach, describe, expect, it } from "bun:test";
+import { beforeEach, describe, expect, it } from "@jest/globals";
 
 let repository: InMemoryKeywordResponseRepository;
 

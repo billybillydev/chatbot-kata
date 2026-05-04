@@ -1,6 +1,6 @@
 import { GetMessagesUseCase } from "$/application/usecases/message";
 import { InMemoryMessageRepository } from "$/infrastructure/adapters/in-memory";
-import { beforeEach, describe, expect, it } from "bun:test";
+import { beforeEach, describe, expect, it } from "@jest/globals";
 
 let repository: InMemoryMessageRepository;
 
