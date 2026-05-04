@@ -1,15 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { MessageDTO } from "@chatbot-kata/business/domain/dtos";
+import { useCallback, useEffect, useRef } from "react";
 import { ChatBubble } from "~/components/chat-bubble";
 import { ChatInput } from "~/components/chat-input";
-import { MessageRepository } from "~/infrastructure/repositories";
-
-const messageRepository = new MessageRepository();
+import { useLoadMessages } from "~/hooks/load-messages.hook";
+import { useSendMessage } from "~/hooks/send-message.hook";
 
 export default function Home() {
-  const [messages, setMessages] = useState<MessageDTO[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { messages, setMessages, error, setError } = useLoadMessages();
+  const { isLoading, handleSend } = useSendMessage(setMessages, setError);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = useCallback(() => {
@@ -19,36 +16,6 @@ export default function Home() {
   useEffect(() => {
     scrollToBottom();
   }, [messages, scrollToBottom]);
-
-  useEffect(() => {
-    async function loadMessages() {
-      try {
-        const data = await messageRepository.getAll();
-        setMessages(data.map((message) => message.transformToDTO()));
-      } catch {
-        setError("Failed to load messages.");
-      }
-    }
-    loadMessages();
-  }, []);
-
-  async function handleSend(content: string) {
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const result = await messageRepository.process(content);
-      setMessages((prev) => [
-        ...prev,
-        result.userMessage.transformToDTO(),
-        result.botMessage.transformToDTO(),
-      ]);
-    } catch {
-      setError("Failed to send message. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  }
 
   return (
     <div className="flex flex-col h-screen max-w-2xl mx-auto">

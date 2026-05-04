@@ -1,7 +1,7 @@
 import { honoClientRPC } from "@chatbot-kata/hono-rpc";
 
 export class ApiClient {
-  private readonly honoRPC = honoClientRPC("/api");
+  private readonly honoRPC = honoClientRPC("/");
 
   get messages() {
     return this.honoRPC.api.messages;

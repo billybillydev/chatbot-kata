@@ -12,11 +12,12 @@ type ProcessMessageResultDTO = {
 };
 
 export class MessageRepository
-  extends ApiClient
   implements MessageRepositoryInterface
 {
+  constructor(private readonly apiClient: ApiClient) {}
+
   async create(data: CreateMessageDTO): Promise<MessageEntity> {
-    const response = await this.messages.$post({
+    const response = await this.apiClient.messages.$post({
       json: {
         content: data.content,
       },
@@ -34,7 +35,7 @@ export class MessageRepository
   }
 
   async getAll(): Promise<MessageEntity[]> {
-    const response = await this.messages.$get();
+    const response = await this.apiClient.messages.$get();
 
     if (!response.ok) {
       throw new Error("Failed to fetch messages");
@@ -45,10 +46,10 @@ export class MessageRepository
     return messages.map((message) => new MessageEntity(message));
   }
 
-  async process(
+  async send(
     content: string,
   ): Promise<{ userMessage: MessageEntity; botMessage: MessageEntity }> {
-    const response = await this.messages.$post({
+    const response = await this.apiClient.messages.$post({
       json: {
         content,
       },

@@ -5,9 +5,11 @@ import { KeywordResponseEntity } from "@chatbot-kata/business/domain/entities";
 import type { KeywordResponseRepositoryInterface } from "@chatbot-kata/business/infrastructure/ports";
 import { ApiClient } from "~/lib/api-client";
 
-export class KeywordResponseRepository extends ApiClient implements KeywordResponseRepositoryInterface {
+export class KeywordResponseRepository implements KeywordResponseRepositoryInterface {
+  constructor(private readonly apiClient: ApiClient) {}
+
   async getAll(): Promise<KeywordResponseEntity[]> {
-    const response = await this.keywordResponses.$get();
+    const response = await this.apiClient.keywordResponses.$get();
 
     if (!response.ok) {
       throw new Error("Failed to fetch keyword responses");
@@ -19,7 +21,7 @@ export class KeywordResponseRepository extends ApiClient implements KeywordRespo
   }
 
   async create(data: CreateKeywordResponseDTO): Promise<KeywordResponseEntity> {
-    const response = await this.keywordResponses.$post({
+    const response = await this.apiClient.keywordResponses.$post({
       json: data,
     });
 
