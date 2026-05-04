@@ -11,9 +11,7 @@ type ProcessMessageResultDTO = {
   botMessage: MessageDTO;
 };
 
-export class MessageRepository
-  implements MessageRepositoryInterface
-{
+export class MessageRepository implements MessageRepositoryInterface {
   constructor(private readonly apiClient: ApiClient) {}
 
   async create(data: CreateMessageDTO): Promise<MessageEntity> {
@@ -27,7 +25,8 @@ export class MessageRepository
       throw new Error("Failed to create message");
     }
 
-    const result = (await response.json()) as ProcessMessageResultDTO;
+    const result = await response.json();
+
     const message =
       data.sender === "user" ? result.userMessage : result.botMessage;
 
@@ -41,7 +40,7 @@ export class MessageRepository
       throw new Error("Failed to fetch messages");
     }
 
-    const messages = (await response.json()) as MessageDTO[];
+    const messages = await response.json();
 
     return messages.map((message) => new MessageEntity(message));
   }
@@ -59,7 +58,7 @@ export class MessageRepository
       throw new Error("Failed to process message");
     }
 
-    const result = (await response.json()) as ProcessMessageResultDTO;
+    const result = await response.json();
 
     return {
       userMessage: new MessageEntity(result.userMessage),
